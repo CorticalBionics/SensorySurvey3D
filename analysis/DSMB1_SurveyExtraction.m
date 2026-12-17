@@ -21,18 +21,20 @@ close all;
 
 addpath(genpath(pwd()))
 
+ProjPath = fullfile(pwd(),'PittData');
+
 % Location of the log file that indicates which sessions and sets to use
-log_path = fullfile(pwd(), "SurveyLog_DSMB_chicago.xlsx");
+log_path = fullfile(pwd(), "SurveyLog_DSMB_pitt.xlsx");
 % The location that data is stored in
-DataDir = cc.load_config.system().backup_path;
+DataDir = cc.load_config.host('backup_path');
 % Where to store extracted files
-output_directory = fullfile(ProjPath, 'SurveyRawData_2607');
+output_directory = fullfile(ProjPath, 'SurveyRawData_2612');
 
 data_log = readtable(log_path,'Format','auto'); % must use readcell to allow for multiple sets
 elec_log = readtable("ElectrodeCharacteristics.xlsx",'Format','auto'); % must use readcell to allow for multiple sets
 
 % Overwrite extraction
-overwrite_extraction = false;
+overwrite_extraction = true;
 
 %% Iterate through the log and process each session:set
 
@@ -97,7 +99,7 @@ end
 
 %% Combine all survey data for each participant
 
-subject_list = {'BCI02', 'BCI03'};
+subject_list = {'CRS02b','CRS09'};
 
 req_fn_OLS = GetSurveyOLSStructFields();
 req_fn_SE = GetSurveySEStructFields();

@@ -14,12 +14,15 @@
 clear all; %#ok
 close all;
 
-% Where to get extracted files
-input_directory = fullfile(ProjPath, 'SurveyRawData_2607');
-% Where to store processed files
-output_directory = fullfile(ProjPath,'SurveyProcessedData_2607');
+ProjPath = fullfile(pwd(),'PittData');
 
-subject_list = {'BCI02', 'BCI03'};
+
+% Where to get extracted files
+input_directory = fullfile(ProjPath, 'SurveyRawData_2612');
+% Where to store processed files
+output_directory = fullfile(ProjPath,'SurveyProcessedData_2612');
+
+subject_list = {'CRS02b', 'CRS09'};
 
 %% Load all Sensory Executive Data
 
@@ -32,26 +35,26 @@ end
 data = [data{:}];
 
 %% Mesh conversion (optional): Load in conversion matrix (can take a few minutes)
-
-conversionMatrix = sparse(load("chicago_utils\mesh_info\default_hand_r_vertical-default_hand_r_vertical_high_res.mat").coverage_transfer_matrix);
-
+% 
+% conversionMatrix = sparse(load("chicago_utils\mesh_info\default_hand_r_vertical-default_hand_r_vertical_high_res.mat").coverage_transfer_matrix);
+% 
 %% Mesh conversion (optional)
-
-modelIn = data(find(strcmp({data.ModelName},'default_hand_r_vertical.glb'),1)).Model;
-modelOut = data(find(strcmp({data.ModelName},'default_hand_r_vertical_high_res.glb'),1)).Model;
-
-data = convertMaps(data,conversionMatrix,modelIn,modelOut);
+% 
+% modelIn = data(find(strcmp({data.ModelName},'default_hand_r_vertical.glb'),1)).Model;
+% modelOut = data(find(strcmp({data.ModelName},'default_hand_r_vertical_high_res.glb'),1)).Model;
+% 
+% data = convertMaps(data,conversionMatrix,modelIn,modelOut);
 
 %% Consolidate electrodes (with model and within date range)
 
 % Earliest date to consolidate 'uuuu-MM-dd')
-earliest = '2025-11-01';
+earliest = '2025-10-31';
 earliest = datetime(earliest, 'Format', 'uuuu-MM-dd'); 
 % Latest date to consolidate 'uuuu-MM-dd')
-latest = '2026-07-01';
+latest = '2026-12-05';
 latest = datetime(latest, 'Format', 'uuuu-MM-dd'); 
 
-consolidateModel = 'default_hand_r_vertical_high_res.glb';
+consolidateModel = 'default_hand_r.gltf'; %'default_hand_r_vertical_high_res.glb';
 
 for s = 1:length(subject_list)
     consElec{s} = consolidateElectrodes(data,subject_list{s},consolidateModel,earliest,latest);
@@ -61,7 +64,7 @@ consElec = [consElec{:}];
 
 %% Consolidate all individual electrodes together (with model)
 
-consolidateModel = 'default_hand_r_vertical_high_res.glb';
+consolidateModel = 'default_hand_r.gltf'; %'default_hand_r_vertical_high_res.glb';
 
 for s = 1:length(subject_list)
     allConsElec(s) = allElecDSMB(consElec,subject_list{s},consolidateModel);
@@ -94,9 +97,24 @@ end
 
 %% Launch Annotation Viewers for each particpant
 
-type = 'ar';
-mode = 'freq';
+type = 'a';
+mode = 'bin';
 
+figs = {};
+axes = {};
 for s = 1:length(subject_list)
-    launch_annotation_viewers(subject_list{s},consElec,"hand_landmarks",type,mode);
+    figs{s} = launch_annotation_viewers(subject_list{s},allConsElec,"hand_landmarks",type,mode);
+    axes{s} = figs{s}.Children(4).Children;
+end
+figs = [figs{:}];
+axes = [axes{:}];
+
+%% rotate dorsal
+for ax = axes
+view(ax,150,-90);
+end
+
+%% rotate palmar
+for ax = axes
+    view(ax,-60,90);
 end

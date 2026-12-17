@@ -23,4 +23,9 @@ function shape_viewer(verts,faces,colors,who)
     % For DSMB reports I put a breakpoint here and do view(h,-90,180) and
     % view(h,90,180) to get screenshots of the palmar and dorsal sides of
     % the hand.
+
+    % pittsburgh
+    %view(h,-60,90);
+    %view(h,150,-90);
+
 end
