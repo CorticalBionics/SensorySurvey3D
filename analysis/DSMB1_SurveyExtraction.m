@@ -16,7 +16,7 @@
 % Contact Mark Iskarous (miskarous@uchicago.edu) if you want to discuss the
 % code
 
-clear all;
+clear all; %#ok
 close all;
 
 addpath(genpath(pwd()))
@@ -60,7 +60,7 @@ for i = 1:size(data_log.Session, 1) % Each session
         session_path = fullfile(DataDir, subid, 'SensoryExecutive', session_str);
         sess_SE = true;
     else
-        session_str = sprintf('%s.data.%05d', subject_id, str2num(data_log.Session{i}));
+        session_str = sprintf('%s.data.%05d', subject_id, str2double(data_log.Session{i}));
         session_path = fullfile(DataDir, subid, 'OpenLoopStim', session_str);
         sess_SE = false;
     end
@@ -69,7 +69,7 @@ for i = 1:size(data_log.Session, 1) % Each session
 
     % Check if we've already processed the file
     if exist(fullfile(output_directory, subid, [session_str, '.mat']), 'file') == 2 && ~overwrite_extraction
-        fprintf(' - Skipping %s (already processed) \n', session_str)
+        fprintf(' - Skipping %s (already processed) \n', session_str) %#ok
         continue
     end
 

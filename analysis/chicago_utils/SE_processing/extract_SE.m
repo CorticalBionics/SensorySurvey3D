@@ -31,15 +31,15 @@ function extract_SE(session_path,set_ids,output_directory,info)
         set = data.setNum;
         %Skip sets not in the requested set list
         if ~ismember(set,set_ids)
-            warning(sprintf('Filtering out set %d: not requested.\n', set));
+            warning('Filtering out set %d: not requested.\n', set);
             continue;
         else
             remSets(remSets == set) = [];
         end
 
         setData = import_json(sprintf('%s\\SensoryExecutiveTaskState.Set%04d_Summary.json',base_path,set),false);
-        if ~((setData.amplitude == 60) & (setData.frequency == 100))
-            warning(sprintf('Filtering out set %d: not run at 60 uA and 100 Hz.\n', set));
+        if ~((setData.amplitude == 60) && (setData.frequency == 100))
+            warning('Filtering out set %d: not run at 60 uA and 100 Hz.\n', set);
             continue;
         end
 
@@ -210,8 +210,8 @@ function extract_SE(session_path,set_ids,output_directory,info)
 
     end
 
-    if length(remSets) > 0
-        warning(sprintf('Set %d not found.\n', remSets));
+    if ~isempty(remSets)
+        warning(sprintf('Set %d not found.\n', remSets)); %#ok
     end
 
 

@@ -11,7 +11,7 @@
 % Contact Mark Iskarous (miskarous@uchicago.edu) if you want to discuss the
 % code
 
-clear all;
+clear all; %#ok
 close all;
 
 % Where to get extracted files
@@ -74,12 +74,12 @@ for s = 1:length(subject_list)
 
     % Filter to consolidate the requested subject
     subjects = {consElec.Subject};
-    subjectIdx = find(strcmp(subjects,subject_list{s}));
+    subjectIdx = strcmp(subjects,subject_list{s}); % find()
     ConsolidatedElectrodes = consElec(subjectIdx);
 
     % Filter to consolidate the requested subject
     subjects = {allConsElec.Subject};
-    subjectIdx = find(strcmp(subjects,subject_list{s}));
+    subjectIdx = strcmp(subjects,subject_list{s}); % find()
     AllElectrodesCombined = allConsElec(subjectIdx);
 
     % Check if key subfolder exists, if not then make one

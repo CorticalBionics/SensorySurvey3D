@@ -50,7 +50,7 @@ function launch_annotation_viewers(subject,Survey3DDataAll,axis_alignment,type,m
         elec_split = squeeze(split(unique_documented_electrodes,'_'));
         % Make sure that the dimension is right (if there is only one
         % unique electrode
-        if length(unique_documented_electrodes) == 1
+        if isscalar(unique_documented_electrodes)
             elec_split = elec_split';
         end
         elec_list = cellfun(@str2num,elec_split(:,2:end));

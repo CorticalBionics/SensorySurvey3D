@@ -8,17 +8,17 @@ function ConsolidatedElec = consolidateElectrodes(Survey3DData, subject, modelNa
 
     % Filter to consolidate the requested subject
     subjects = {Survey3DData.Subject};
-    subjectIdx = find(strcmp(subjects,subject));
+    subjectIdx = strcmp(subjects,subject); % find()
     Survey3DDataRecord = Survey3DData(subjectIdx);
 
     % Filter to use the requested model and No_Report
     models = {Survey3DDataRecord.ModelName};
-    modelIdx = find(strcmp(models,modelName) | strcmp(models,"No_Report"));
+    modelIdx = strcmp(models,modelName) | strcmp(models,"No_Report"); % find()
     Survey3DDataRecord = Survey3DDataRecord(modelIdx);
 
     % Filter by dates
     dates = {Survey3DDataRecord.Date};
-    dateIdx = find(dates>earliest & dates<latest);
+    dateIdx = dates>earliest & dates<latest; % find()
     Survey3DDataRecord = Survey3DDataRecord(dateIdx);
 
     % Get example model information 
@@ -29,14 +29,14 @@ function ConsolidatedElec = consolidateElectrodes(Survey3DData, subject, modelNa
     qualities = fieldnames(exModel.PFQualities);
 
     chList = cell2mat([{Survey3DDataRecord.Ch1};{Survey3DDataRecord.Ch2};{Survey3DDataRecord.Ch3};{Survey3DDataRecord.Ch4}])';
-    [u_channels dataIdx channelIdx] = unique(chList,'rows');
+    [u_channels, dataIdx, channelIdx] = unique(chList,'rows'); %#ok
 
     ConsolidatedElec = struct();
 
     for c = 1:length(u_channels)        
 
-        electrodeIdx = find(channelIdx == c);
-        numTest = length(electrodeIdx);
+        electrodeIdx = channelIdx == c; % find()
+        numTest = sum(electrodeIdx); % length(find())
         electrodeData = Survey3DDataRecord(electrodeIdx);
 
         ConsolidatedElec(c).Subject = subject;
