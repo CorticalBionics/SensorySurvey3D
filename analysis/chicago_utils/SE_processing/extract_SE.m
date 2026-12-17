@@ -12,6 +12,9 @@ function extract_SE(session_path,set_ids,output_directory,info)
 % code
 
     c_max = 4; % Just define the number of channels in a set (for padding purposes)
+    this_path = fileparts(mfilename('fullpath'));
+    analysis_path = fileparts(fileparts(this_path));
+    default_hand_r_file = fullfile(analysis_path, 'mesh_utils', '3D_default_mesh', 'default_hand_r.gltf.json');
 
     log_sess = info{1};
     subid = info{2};
@@ -147,7 +150,17 @@ function extract_SE(session_path,set_ids,output_directory,info)
                 model.name(model.name=='/') = '_';
             end
 
-            mesh_data = import_json([session_path '\' model.name '.json'],false);          
+            mesh_name = [session_path '\' model.name '.json'];
+            if ~exist(mesh_name, 'file')
+                if strcmp(model.name, 'default_hand_r.gltf')
+                    mesh_name = default_hand_r_file;
+                    warning('Mesh file not found in session path %s, using local copy', session_path);
+                else
+                    error('mesh %s.json not found in data directory %s', model.name, session_path);
+                end
+
+            end
+            mesh_data = import_json(mesh_name,false);       
             numverts = size(mesh_data.vertices,1);
 
             currField = zeros(numverts,1);          
@@ -214,8 +227,11 @@ function extract_SE(session_path,set_ids,output_directory,info)
         warning(sprintf('Set %d not found.\n', remSets)); %#ok
     end
 
-
-    save(fullfile(output_directory, subid, [session_str, '.mat']), "SurveyData")
+    sub_dir = fullfile(output_directory, subid);
+    if ~exist(sub_dir,'dir')
+        mkdir(sub_dir)
+    end
+    save(fullfile(sub_dir, [session_str, '.mat']), "SurveyData")
     fprintf(' - Done!\n')
 
 end

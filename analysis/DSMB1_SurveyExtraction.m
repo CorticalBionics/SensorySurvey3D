@@ -123,6 +123,9 @@ for s = 1:length(subject_list)
     end
     survey_subj_data = cat(2, survey_subj_data{:});
     % Save
+    if ~exist(output_directory,'dir')
+        mkdir(output_directory)
+    end
     save(fullfile(output_directory, sprintf('SurveyRawOLSData_%s.mat', subject_list{s})), "survey_subj_data",'-v7.3')
     fprintf(' - Done!\n')
 
