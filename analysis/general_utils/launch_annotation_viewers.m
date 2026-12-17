@@ -1,4 +1,4 @@
-function launch_annotation_viewers(subject,Survey3DDataAll,axis_alignment,type,mode)
+function fig = launch_annotation_viewers(subject,Survey3DDataAll,axis_alignment,type,mode)
 % This function will launch the annotation viewers for the provided data
 % (Survey3DDataAll). The annotation viewer shows the data for each
 % electrode (or set of electrodes). It also allows you to toggle on/off
@@ -65,12 +65,12 @@ function launch_annotation_viewers(subject,Survey3DDataAll,axis_alignment,type,m
 
         if contains(type,'a')
             disp(['Launching annotation viewer for model ' mesh_source '.'])
-            annotation_viewer(Survey3DData,sorted_elec,qualities,three_dim,subject,mesh_source,mode)
+            fig = annotation_viewer(Survey3DData,sorted_elec,qualities,three_dim,subject,mesh_source,mode);
         end
 
         if contains(type,'r') & rowAnnValid
             disp(['Launching rowwise annotation viewer for model ' mesh_source '.'])
-            row_annotation_viewer(Survey3DData,qualities,three_dim,subject,mesh_source)
+            fig = row_annotation_viewer(Survey3DData,qualities,three_dim,subject,mesh_source);
         end
 
         %% annotation viewer (use for alignment and procrustes)

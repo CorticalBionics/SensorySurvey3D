@@ -1,4 +1,4 @@
-function row_annotation_viewer(Survey3DData,qualities,three_dim,subject,mesh_source)
+function fig = row_annotation_viewer(Survey3DData,qualities,three_dim,subject,mesh_source)
 % The row annotation viewer plots each survey (one set) separately.
     % a maximum of 30 entries per column, for cleanliness
     if size(Survey3DData,2) > 30
